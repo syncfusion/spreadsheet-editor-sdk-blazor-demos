@@ -1,0 +1,207 @@
+﻿@page "/spreadsheet/ribbon-customization"
+
+@using Syncfusion.Blazor.Spreadsheet
+@using Syncfusion.Blazor.Ribbon
+@using System;
+@using System.IO;
+
+@*Hidden:Lines*@
+@inherits SampleBaseComponent;
+@inject NavigationManager NavigationManager
+@*End:Hidden*@
+
+<ActionDescription>
+    <p>This sample demonstrates the ribbon customization capabilities of Blazor Spreadsheet. You can dynamically customize the ribbon UI through methods or properties to enhance the spreadsheet interface.</p>
+    <p><strong>Customization Options:</strong></p>
+    <ul>
+        <li><strong>Built-in Ribbon Customization:</strong> Control visibility, order, and state of ribbon tabs, groups, and items using properties like <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_RibbonTabItems" aria-label="Navigate to the RibbonTabItems property documentation">RibbonTabItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Ribbon.RibbonTab.html#Syncfusion_Blazor_Ribbon_RibbonTab_RibbonGroupItems" aria-label="Navigate to the RibbonGroupItems property documentation">RibbonGroupItems</a>, and <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Ribbon.RibbonGroup.html#Syncfusion_Blazor_Ribbon_RibbonGroup_RibbonItems" aria-label="Navigate to the RibbonItems property documentation">RibbonItems</a></li>
+        <li><strong>Custom Ribbon Extensions:</strong> Add custom ribbon tabs, groups, and items using <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_CustomRibbonTabs" aria-label="Navigate to the CustomRibbonTabs property documentation">CustomRibbonTabs</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_CustomRibbonGroups" aria-label="Navigate to the CustomRibbonGroups property documentation">CustomRibbonGroups</a>, and <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_CustomRibbonItems" aria-label="Navigate to the CustomRibbonItems property documentation">CustomRibbonItems</a> for extended functionality</li>
+        <li><strong>Dynamic Ribbon Methods:</strong> Use methods like <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_HideRibbonItems_System_String_System_String_" aria-label="Navigate to the HideRibbonItems method documentation">HideRibbonItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_ShowRibbonItems_System_String_System_String_" aria-label="Navigate to the ShowRibbonItems method documentation">ShowRibbonItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_EnableRibbonItems_System_String_System_String_" aria-label="Navigate to the EnableRibbonItems method documentation">EnableRibbonItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_DisableRibbonItems_System_String_System_String_" aria-label="Navigate to the DisableRibbonItems method documentation">DisableRibbonItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_AddRibbonItems_System_String_System_Collections_Generic_List_Syncfusion_Blazor_Spreadsheet_SpreadsheetRibbonItem__" aria-label="Navigate to the AddRibbonItems method documentation">AddRibbonItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_HideRibbonTabs_System_String_" aria-label="Navigate to the HideRibbonTabs method documentation">HideRibbonTabs</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_ShowRibbonTabs_System_String_" aria-label="Navigate to the ShowRibbonTabs method documentation">ShowRibbonTabs</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_EnableRibbonTabs_System_String_" aria-label="Navigate to the EnableRibbonTabs method documentation">EnableRibbonTabs</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_DisableRibbonTabs_System_String_" aria-label="Navigate to the DisableRibbonTabs method documentation">DisableRibbonTabs</a>, and <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_AddRibbonTab_Syncfusion_Blazor_Spreadsheet_SpreadsheetCustomRibbonTab_" aria-label="Navigate to the AddRibbonTab method documentation">AddRibbonTab</a> to update the ribbon at runtime</li>
+        <li><strong>File Menu Customization:</strong> Customize the file menu with methods like <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_HideFileMenuItems_System_String_" aria-label="Navigate to the HideFileMenuItems method documentation">HideFileMenuItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_ShowFileMenuItems_System_String_" aria-label="Navigate to the ShowFileMenuItems method documentation">ShowFileMenuItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_EnableFileMenuItems_System_String_" aria-label="Navigate to the EnableFileMenuItems method documentation">EnableFileMenuItems</a>, <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_DisableFileMenuItems_System_String_" aria-label="Navigate to the DisableFileMenuItems method documentation">DisableFileMenuItems</a>, and <a target="_blank" href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_AddFileMenuItems_System_Collections_Generic_List_Syncfusion_Blazor_Spreadsheet_FileMenuItems_" aria-label="Navigate to the AddFileMenuItems method documentation">AddFileMenuItems</a></li>
+    </ul>
+
+    <p>In this demo, the default <strong>Clear</strong> dropdown is hidden from the <strong>Home</strong> tab. A custom tab is added with buttons for various clearing operations:</p>
+    <ul>
+        <li><strong>Clear All</strong> - Removes both content and formatting from the selected cells.</li>
+        <li><strong>Clear Content</strong> - Removes only the cell content while preserving the formatting.</li>
+        <li><strong>Clear Format</strong> - Removes only the formatting while preserving the content.</li>
+        <li><strong>Clear Links</strong> - Removes hyperlinks from the selected cells.</li>
+    </ul>
+    <p>This demonstrates customization of the ribbon by hiding built-in items and introducing a dedicated tab with specialized buttons for specific operations.</p>
+
+    <p>For more detailed information about ribbon customization, refer to the <a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/blazor/ribbon-customization" aria-label="Navigate to the Blazor Spreadsheet ribbon customization documentation">ribbon customization documentation</a>.</p>
+
+    <p>Looking for the full Blazor Spreadsheet Editor component overview, features, pricing, and documentation? Visit the <a rel="noopener" target='_blank' href='https://www.syncfusion.com/spreadsheet-editor-sdk/blazor-spreadsheet-editor' aria-label="Navigate to the Blazor Spreadsheet Editor FT page">Blazor Spreadsheet Editor component</a> page.</p>
+</ActionDescription>
+<div class="col-lg-12 control-section">
+    <div class="content-wrapper">
+        <div class="row">
+
+            <div>
+                <SfSpreadsheet DataSource="DataSourceBytes" @ref="_spreadsheetInstance">
+                    <SpreadsheetRibbon RibbonItems="@HideClearItem()" CustomRibbonTabs="@GetCustomTabs()">
+                    </SpreadsheetRibbon>
+                </SfSpreadsheet>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@*Hidden:Lines*@
+<style>
+    .e-spreadsheet-protection-dialog label,
+    .e-spreadsheet-unprotect-dialog label,
+    .e-unprotectworkbook-dlg label,
+    .e-spreadsheet-name-manager-content label {
+        font-weight: normal !important;
+        margin-bottom: 0 !important;
+    }
+
+    .e-protectworkbook-dlg label {
+        font-weight: normal !important;
+    }
+</style>
+@*End:Hidden*@
+
+@code {
+
+    public byte[] DataSourceBytes { get; set; }
+    public SfSpreadsheet _spreadsheetInstance { get; set; }
+
+    protected override void OnInitialized()
+    {
+        @*Server:Block*@
+#if !(WASM)
+        //Sets the excel file path for initial loading.
+        string filePath = "wwwroot/data/spreadsheet/ribbon.xlsx";
+        DataSourceBytes = File.ReadAllBytes(filePath);
+#endif
+        @*End:Server*@
+
+        @*WebAssembly:Block*@
+#if (WASM)
+    //Sets the excel file path for initial loading.
+    string filePath = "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";
+    DataSourceBytes = Convert.FromBase64String(filePath);
+#endif
+        @*End:WebAssembly*@
+    }
+
+    @*Hidden:Lines*@
+    @*WebAssembly:Block*@
+#if (WASM)
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _spreadsheetInstance.CustomFonts = CustomFonts;
+        }
+    }
+
+    public List<string> CustomFonts = new List<string>
+    {
+        "fonts/Arial.TTF",
+        "fonts/Calibri.TTF",
+        "fonts/Courier New.TTF",
+        "fonts/Georgia.TTF",
+        "fonts/Algerian.TTF",
+        "fonts/Cambria.TTF",
+        "fonts/Cambria Math.TTF",
+        "fonts/Candara.TTF",
+        "fonts/Impact.TTF",
+        "fonts/Segoe Print.TTF",
+        "fonts/Segoe UI.TTF",
+        "fonts/Segoe Script.TTF",
+        "fonts/Symbol.TTF",
+        "fonts/Times New Roman.TTF",
+        "fonts/Verdana.TTF",
+        "fonts/Wingdings.TTF"
+    };
+#endif
+    @*End:WebAssembly*@
+    @*End:Hidden*@
+
+    private List<SpreadsheetRibbonItem> HideClearItem()
+    {
+        return new List<SpreadsheetRibbonItem>
+        {
+            new SpreadsheetRibbonItem { ItemId = "clear", IsVisible = false }
+        };
+    }
+
+    private List<SpreadsheetCustomRibbonTab> GetCustomTabs()
+    {
+        return new List<SpreadsheetCustomRibbonTab>
+        {
+            new SpreadsheetCustomRibbonTab
+            {
+                Index = 5,
+                Template = CreateClearTab()
+            }
+        };
+    }
+
+    private RenderFragment CreateClearTab()
+    {
+        return @<RibbonTab ID="clearTab" HeaderText="Clear">
+            <RibbonGroups>
+                <RibbonGroup ID="clearGroup" HeaderText="Clear Options"
+                             Orientation="Syncfusion.Blazor.Ribbon.Orientation.Row">
+                    <RibbonCollections>
+                        <RibbonCollection>
+                            <RibbonItems>
+                                <RibbonItem Type="RibbonItemType.Button">
+                                    <RibbonButtonSettings Content="Clear All"
+                                                              IconCss="e-icons e-trash"
+                                                          @onclick="ClearAll">
+                                    </RibbonButtonSettings>
+                                </RibbonItem>
+                                <RibbonItem Type="RibbonItemType.Button">
+                                    <RibbonButtonSettings Content="Clear Content"
+                                                              IconCss="e-icons e-magic-wand"
+                                                          @onclick="ClearContent">
+                                    </RibbonButtonSettings>
+                                </RibbonItem>
+                                <RibbonItem Type="RibbonItemType.Button">
+                                    <RibbonButtonSettings Content="Clear Format"
+                                                              IconCss="e-icons e-clear-format"
+                                                          @onclick="ClearFormat">
+                                    </RibbonButtonSettings>
+                                </RibbonItem>
+                                <RibbonItem Type="RibbonItemType.Button">
+                                    <RibbonButtonSettings Content="Clear Links"
+                                                          IconCss="e-icons e-link-remove"
+                                                          @onclick="ClearLinks">
+                                    </RibbonButtonSettings>
+                                </RibbonItem>
+
+                            </RibbonItems>
+                        </RibbonCollection>
+                    </RibbonCollections>
+                </RibbonGroup>
+            </RibbonGroups>
+        </RibbonTab>;
+    }
+
+    private async Task ClearAll()
+    {
+        await _spreadsheetInstance.ClearAsync(ClearOperationType.ClearAll);
+    }
+
+    private async Task ClearContent()
+    {
+        await _spreadsheetInstance.ClearAsync(ClearOperationType.ClearContents);
+    }
+
+    private async Task ClearFormat()
+    {
+        await _spreadsheetInstance.ClearAsync(ClearOperationType.ClearFormats);
+    }
+
+    private async Task ClearLinks()
+    {
+        await _spreadsheetInstance.ClearAsync(ClearOperationType.ClearHyperlinks);
+    }
+}
+

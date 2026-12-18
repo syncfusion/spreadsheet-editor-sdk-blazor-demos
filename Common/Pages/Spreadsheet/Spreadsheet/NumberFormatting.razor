@@ -1,0 +1,117 @@
+@page "/spreadsheet/number-formatting"
+
+@using Syncfusion.Blazor.Spreadsheet
+@using System;
+@using System.IO;
+
+@*Hidden:Lines*@
+@inherits SampleBaseComponent;
+@inject NavigationManager NavigationManager
+@*End:Hidden*@
+
+<ActionDescription>
+    <p>This sample demonstrates the number formatting capabilities of Blazor Spreadsheet using financial data. It highlights how you can display values consistently using formats <strong>for currency, percentage, dates, and decimal precision</strong>, making it easier to interpret and compare numerical information.</p>
+    <p>The Blazor Spreadsheet number formatting feature enables you to format cells with predefined styles for different data types. To enable number formatting, set the <a href="https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Spreadsheet.SfSpreadsheet.html#Syncfusion_Blazor_Spreadsheet_SfSpreadsheet_AllowNumberFormatting" target="_blank" rel="noopener noreferrer" aria-label="Navigate to the AllowNumberFormatting property documentation">AllowNumberFormatting</a> property to <strong>true</strong>.</p>
+    <p><strong>Applying Number Formats:</strong></p>
+   <ul>
+        <li><strong>Currency</strong> - Displays monetary values with currency symbols and decimal precision (e.g., $1,234.56).</li>
+        <li><strong>Percentage</strong> - Shows ratios and proportions as percentages (e.g., 75%).</li>
+        <li><strong>Date and Time</strong> - Formats dates and times in human readable formats (e.g., 25-Nov-2025, 12:30 PM).</li>
+        <li><strong>Number</strong> -  Displays numeric values in a standard number format.</li>
+        <li><strong>Accounting</strong> - Currency format aligned for financial statements where symbols and decimals line up for better readability(e.g., $ 67.5).</li>
+        <li><strong>Scientific</strong> - Scientific notation format (e.g., 1.23E+03) for displaying very large or very small numbers compactly.</li>
+    </ul>
+    <p>In this demo, you can apply various number formats to the financial dataset to enhance data presentation. Select cells and choose formats from the <strong> Number Format </strong> dropdown in the ribbon to ensure consistent and clear data representation.</p>
+    <p>For more detailed information about number formatting, refer to the <a href="https://help.syncfusion.com/document-processing/excel/spreadsheet/blazor/formatting" target="_blank" rel="noopener noreferrer" aria-label="Navigate to the Blazor Spreadsheet number formatting documentation">number formatting documentation</a>.</p>
+    <p>Looking for the full Blazor Spreadsheet Editor component overview, features, pricing, and documentation? Visit the <a rel="noopener" target='_blank' href='https://www.syncfusion.com/spreadsheet-editor-sdk/blazor-spreadsheet-editor' aria-label="Navigate to the Blazor Spreadsheet Editor FT page">Blazor Spreadsheet Editor component</a> page.</p>
+</ActionDescription>
+
+
+<div class="col-lg-12 control-section">
+    <div class="content-wrapper">
+        <div class="row">
+            <div>
+                <SfSpreadsheet DataSource="DataSourceBytes" @ref=_spreadsheetInstance>
+                    <SpreadsheetRibbon></SpreadsheetRibbon>
+                </SfSpreadsheet>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@*Hidden:Lines*@
+<style>
+    .e-spreadsheet-protection-dialog label,
+    .e-spreadsheet-unprotect-dialog label,
+    .e-unprotectworkbook-dlg label,
+    .e-spreadsheet-name-manager-content label {
+        font-weight: normal !important;
+        margin-bottom: 0 !important;
+    }
+
+    .e-protectworkbook-dlg label {
+        font-weight: normal !important;
+    }
+</style>
+@*End:Hidden*@
+
+@code {
+
+    public byte[] DataSourceBytes { get; set; }
+    public SfSpreadsheet _spreadsheetInstance { get; set; }
+
+    protected override void OnInitialized()
+    {
+        @*Server:Block*@
+#if !(WASM)
+        //Sets the excel file path for initial loading.
+        string filePath = "wwwroot/data/spreadsheet/numberformatting.xlsx";
+        DataSourceBytes = File.ReadAllBytes(filePath);
+#endif
+        @*End:Server*@
+
+        @*WebAssembly:Block*@
+#if (WASM)
+    //Sets the excel file path for initial loading.
+    string filePath = "UEsDBBQABgAIAAAAIQCeLGxvawEAABAFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACslMFOwzAMhu9IvEOVK2qzcUAIrdthwBEmMR4gJO4aLU2iOBvb2+NmY0KorELrpVEb+/+/uHYms11jsi0E1M6WbFyMWAZWOqXtqmTvy+f8nmUYhVXCOAsl2wOy2fT6arLce8CMsi2WrI7RP3COsoZGYOE8WNqpXGhEpNew4l7ItVgBvx2N7rh0NoKNeWw12HTyCJXYmJg97ejzgSSAQZbND4GtV8mE90ZLEYmUb6365ZIfHQrKTDFYa483hMF4p0O787fBMe+VShO0gmwhQnwRDWHwneGfLqw/nFsX50U6KF1VaQnKyU1DFSjQBxAKa4DYmCKtRSO0/eY+45+CkadlPDBIe74k3MMR6X8DT8/LEZJMjyHGvQEcuuxJtM+5FgHUWww0GYMD/NTu4ZDCyHlNLTJwEU665/ypbxfBeaQJDvB/gO8RbbNzT0IQoobTkHY1+8mRpv/iE0N7vyhQHd483WfTLwAAAP//AwBQSwMEFAAGAAgAAAAhALVVMCP0AAAATAIAAAsACAJfcmVscy8ucmVscyCiBAIooAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACskk1PwzAMhu9I/IfI99XdkBBCS3dBSLshVH6ASdwPtY2jJBvdvyccEFQagwNHf71+/Mrb3TyN6sgh9uI0rIsSFDsjtnethpf6cXUHKiZylkZxrOHEEXbV9dX2mUdKeSh2vY8qq7iooUvJ3yNG0/FEsRDPLlcaCROlHIYWPZmBWsZNWd5i+K4B1UJT7a2GsLc3oOqTz5t/15am6Q0/iDlM7NKZFchzYmfZrnzIbCH1+RpVU2g5abBinnI6InlfZGzA80SbvxP9fC1OnMhSIjQS+DLPR8cloPV/WrQ08cudecQ3CcOryPDJgosfqN4BAAD//wMAUEsDBBQABgAIAAAAIQCMbAzFYAMAAHUIAAAPAAAAeGwvd29ya2Jvb2sueG1spFZtb6M4EP5+0v0H5O8UTIAmqLQKSdBFaldVmm13pUiVA06xCpizTUlvtf/9xhDSZrM65VqU2HhmeDwvzxgurrZFbrxQIRkvQ4TPbGTQMuEpK59C9HUZm0NkSEXKlOS8pCF6pRJdXf75x0XDxfOa82cDAEoZokypKrAsmWS0IPKMV7QEzYaLgihYiidLVoKSVGaUqiK3HNv2rYKwEnUIgTgFg282LKFTntQFLVUHImhOFLgvM1bJHq1IToEriHiuKzPhRQUQa5Yz9dqCIqNIgvlTyQVZ5xD2FnvGVsDPhz+2YXD6nUB1tFXBEsEl36gzgLY6p4/ix7aF8UEKtsc5OA3JtQR9YbqGe6+E/0Gv/D2W/waG7U+jYaBWy5UAkvdBNG/vm4MuLzYsp/cddQ1SVV9IoSuVIyMnUs1SpmgaonNY8oa+CVxkiLqKapaDdmC7AxtZl3s63woD2E87rGXG5MOO58hI6YbUuVoCwfttoWN8f+R4GgEIM84VFSVRdMJLBfzcxftZLrbYk4wD840F/btmgkLDAe8gBzCSJCBreUtUZtQiD9E0WEU5+YeL1R0pqpxGgjeSitW6FZrv2tCUrYFcTXhR8HLVNI3gXK1Sosjqnd3qHdfJcWP9D7aTRKfKglx18XT3v+YNwhJBz+hbJQy4n0+voap35AVqDExKd0fAHIqIB49lIgL8+MP3xtFo7NvmeTzEpjsa+SasPXPmjKOBbQ9dPx7+hGCEHySc1Crb0UdDh8gFrhypbsi212A7qFn65sYPe3eZev5l6HU/dcD6oLxntJFvRNNLY/vAypQ3ITKxDQft6+GyaZUPLFVZiJyB40FDdrK/KHvKwGPsuFoIDaU9C9GBR9POoxguUw8HHlnvXGqPZHCtnY2ybaMFdAypBQESz8sXTT14D+iju004tFCg9xPzFLcF7SESkie6hWBqDUfYdkbagm7VtVTtDCxl4GrkDSN7MHJMN8ax6eKRbUaR75reNB5453g6mXmxrpV+vQRbjbj54KkxtNqnKVE1dI5umnYd6DHeSffCTSfYpeGA2sFiqkPZPf1fhnfw+szpicbx/YmGky83y5sTba9ny8eH+FTj8U00HZ9uP14sxt+Xs2/9FtZvE2pBzaG/+8pb/RfD5b8AAAD//wMAUEsDBBQABgAIAAAAIQCSB5TsBAEAAD8DAAAaAAgBeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHMgogQBKKAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACskstqxDAMRfeF/oPRvnEyfVCGcWbRUphtm36AcJQ4TGIHW33k72tSOsnAkG6yMUjC9x6Ju9t/d634JB8aZxVkSQqCrHZlY2sF78XLzSOIwGhLbJ0lBQMF2OfXV7tXapHjp2CaPoioYoMCw9xvpQzaUIchcT3ZOKmc75Bj6WvZoz5iTXKTpg/SzzUgP9MUh1KBP5S3IIqhj87/a7uqajQ9O/3RkeULFjLw0MYFRIG+JlbwWyeREeRl+82a9hzPQpP7WMrxzZYYsjUZvpw/BkPEE8epFeQ4WYS5XxNGY6ufDDZ2gjm1li5yt2ooDHoq39jHzM+zMW//wciz2Oc/AAAA//8DAFBLAwQUAAYACAAAACEA7RdKzywFAACVFAAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbKxYbW+jOBD+ftL9B8SnrtQGDIS8KMmqCalupV3tarfd/UyJk6DyEgF90+n++409NgE7ZHPoqpY0npnHfmbG48Gzj29pYrzQoozzbG6SgW0aNIvyTZzt5ubD/d3N2DTKKsw2YZJndG6+09L8uPjzj9lrXjyVe0orAxCycm7uq+owtawy2tM0LAf5gWYg2eZFGlbwtdhZ5aGg4YYbpYnl2LZvpWGcmYgwLS7ByLfbOKJBHj2nNKsQpKBJWMH6y318KCVaGl0Cl4bF0/PhJsrTA0A8xklcvXNQ00ij6addlhfhYwK834gXRsZbAb8O/LlyGj6uzZTGUZGX+bYaALKFa9bpT6yJFUY1ks7/IhjiWQV9iVkAj1BOvyWRYY3lHMHcnmB+DcbcVUyf483c/NsWPzfwSdjDPj6k7B9zMdvEEGHGyijodm7ekumajExrMeMJ9DOmr2Xjf6MKH3/QhEYVhUmIabD8fMzzJ6b4CYZsZmpptnc8P78VxoZuw+ek+p6//kXj3b4CkKFpRM9llaf1CNBgeTDdvAe0jCABAXfgMuQoT2A58DTSmG0kyJ/wDRcSb6o9/DcaEHvijmrQX2JcWKMdeJ3bwecryp3hwPc923fOG4KHuSF8CkPiDRwy/s18njADcGl2bp0W0uReDMIqXMyK/NWAxAW+5SFkZYBMAYu5z3EGFzsQPMdQbhnM3JyYBtiXkAMvC3tmvUDcIqGx1DVIW2MlNVhQGGigmzhtk7Wu4dYaFjCsaUJY/g+aDKZN01NoSg3mgrFCUMpqgjrcUCGIGsTmLvXc4eTogRY/yB6VH6QRJMnJtJdRY1Y8Beqo+QodXWOkkNI1FNqBrjFRWOoa5Jg+LZ7AqAdPZgV53chOoiTfElVgIbUriJJsK4nCQqvIApR5PEzEUaOIUkJAvOUT7MOCbkysj2sP6iPTiFmtW3z7/jV4WN1frbzrwPsws7Z8umGHP2Cj9vAHs1L8cdw3fO8tUaXlDyXVVxKFLVAxD1DW5Q+U6v5AF8D2AMDR0YmtDPB7MWZWCmMlSEtUaTFWdsNKopzKAJQhY0fLAJSeZex1xXjUizGzUhgrW3eJKi3GasmSKKdijDIRY1/NeZSeZzzpiDFrXZVD6YJqxqwUxkqhWaJKk7GjnFMriXKKMcq6shql/bIaTs4ejJlVm7Gj1jVUaTFW65pEYYwV8wBlyNjVshql5xk3jFr7GM60PpS5mcJZrV1Cp0VaLV41zqm9LIQi0GMlRdZCfJ6331GxwaoXb2x1mmeYGo4lh56bLd5qCRM6Dj+p1FNMCOWW1njjGn4T7y7eJ1qwCzY1wQ6oxVutY0KnxVstZDXOqX0thJ3xFl2Ydn43zquh18W7X2tGsCdq8VarmdA5H2+JczLPUdhV0AT+2Xg7XacWb2n+exHnZu397WqvEnqz5movE+e6NTGJ4N3oNHjvg90Y9MXn4u128u7XkrF3VqjlQ/5Syd5+lvXIsSV11dKtWQXayFqM+Kz5XPx4WN5/vb/9fDW5xr5TdpiePelK4H4dF8GWp0lIjjQIKaV7pVkF2shajCAh2S6Pr4HoB4vYwIK3zK4zGnS8LMFtRK8SjC1NkxGOwLN+a3C1g0a1Cvj0zVCz6xEW/LEI0Zcr4HIDPGVw3JHvDI4VDc9RvBLBl/lDuKNfwmIXZ6WR0C2/3QDMAu9D7AFbYX5gdx7sWuExr+BuRH7bw9UehYRj9yHGNs8r+QX6cJTd8UEjTOJd9iuu9mImeTVTXygu/gUAAP//AwBQSwMEFAAGAAgAAAAhALFFDexcBwAAAiEAABMAAAB4bC90aGVtZS90aGVtZTEueG1s7FlLjxs3Er4HyH8g+i7r1a3HwLKhpyf2jG14ZC9y5EiUmh52UyCpGQuBgcA55RIgQHaxlwX2tocgSIAEWCOX/BgDNrLZH7FFdktNjqh4bI8XTjAzwIya+qpYrCp+rC5ev/kkYeiUCEl52gmq1yoBIumET2k67wQPx6NSK0BS4XSKGU9JJ1gRGdy88fFH1/GeiklCEMincg93glipxV65LCcwjOU1viApfDfjIsEKHsW8PBX4DPQmrFyrVBrlBNM0QClOQO292YxOCKpVqnVUgn+1Ghpr9cGN9URDBo+pknpgwsSRnobslDZy05OqRsuV7DOBTjHrBDD/lJ+NyRMVIIalgi86QcX8BOUb18t4LxdiaoesJTcyP7lcLjA9qZk5xfx4M2kYRmGju9FvAExt44bNYWPY2OgzADyZwKozW1ydzVo/zLEWKPvo0T1oDupVB2/pr2/Z3I30r4M3oEx/uIUfjfrgRQdvQBk+2sJHvXZv4Oo3oAzf2MI3K91B2HT0G1DMaHqyha5EjXp/vdoNZMbZvhfejsJRs5YrL1CQDZtM01PMeKoukncJfszFCMBaiGFFU6RWCzLDE8j0Pmb0WFB0QOcxJOECp1zCcKVWGVXq8Ff/huaTiS7eI9iS1jaCVXJrSNuG5ETQheoEt0FrYEFePn/+4tlPL579+8UXX7x49n0+t1HlyO3jdG7L/favr//7j8/Rf37852/f/DWb+jxe2vhX33356udffk89rLhwxcu//fDqpx9e/v2rX7/9xqO9K/CxDR/ThEh0l5yhBzyBBXrsJ8fizSTGMaaOBI5Bt0f1UMUO8O4KMx+uR1wXPhLAOD7greVjx9ajWCwV9cx8J04c4CHnrMeF1wF39FyWh8fLdO6fXCxt3AOMT31z93HqBHi4XADtUp/KfkwcM+8znCo8JylRSH/HTwjxrO5TSh2/HtKJ4JLPFPqUoh6mXpeM6bGTSIXQPk0gLiufgRBqxzeHj1CPM9+qB+TURcK2wMxj/Jgwx4238FLhxKdyjBNmO/wAq9hn5NFKTGzcUCqI9JwwjoZTIqVP5p6A9VpBvwMM4w/7IVslLlIoeuLTeYA5t5EDftKPcbLw2kzT2MZ+Ik8gRTG6z5UPfsjdHaKfIQ443RnuR5Q44X49ETwEcrVNKhJEf7MUnljeItzdjys2w8THMl2ROOzaFdSbHb3l3EntA0IYPsNTQtDDTzwW9PjC8Xlh9O0YWGWf+BLrNnZzVT+nRBJkapxtijyg0knZIzLnO+w5XJ0jnhVOEyx2ab4LUXdSF045L5XeY5MTG3iXQokI+eJ1yj0JOqzkHu7Sej/Gztmln6U/X1fCid9F9hjsy8dvui9BhryxDBD7hX0zxsyZoEiYMYYCw0e3IOKEvxDR56oRW3rlZu6mLcIARZJT7yQ0fW3xc67sif4/ZY+/gLmEgsev+F1KnV2Usn+uwNmF+wOWNQO8TO8TOEm2OeuqqrmqaoI/fVWzay9f1TJXtcxVLeN7+3ovtUxRvkBlU3R8TP8nuVD7Z0YZO1IrRg6k6QBJeLuZjmDQtKlM33LTGlzE8DFvPDm4ucBGBgmu/kJVfBTjBbSJqqaxOZe56rlECy6he2SGTeuVnNNtelDL5JBPsw5otaq7nZk7JVbFeCXajEPHSmXoRrPo6m3Umz7p3HRi1wZo2TcxwprMNaLuMaK5HoSI/J4RZmWXYkXbY0VLq1+Hah3FjSvAtE1U4PUbwUt7J4jCrLMMjTko1ac6TlmTeR1dHZxLjfQuZzI7A6DcXmdAEem2tnXn8vTqslS7QKQdI6x0c42w0jCGl+I8O+1W/GXGul2E1DFPu2K9Gwozmq33EWtNKOe4gaU2U7AUnXWCRj2CW5gJXnSCGXSP4WOygNyR+g0Mszlc00yUyDb82zDLQkg1wDLOHG5IJ2ODhCoiEKNJJ9DL32QDSw2HGNuqNSCED9a4NtDKh2YcBN0NMpnNyETZYbdGtKezR2D4jCu83xrxtwdrSb6EcB/F0zN0zJbiAYYUi5pV7cAplXCJUM28OaVwQ7YhsiL/zh1MOe3aV1Qmh7JxzBYxzk8Um8wzuCHRjTnmaeMD6ylfMzh024XHc33AvvOp+/qjWnvOIs3izHRYRZ+afjJ9f4e8ZVVxiDpWZdRt3q9lwXXtNddBonpPidecuhc4ECzTiskc07TF2zSsOTsfdU27xILA8kRjh982Z4TXE2978oPc+azVB8S6xjSJb67Y7ZtvfvwYyGMAd4lLpqQJJdxlCwxFX3YzmdEGbJEnKq8R4RNaCtoJPqtE3bBfi/qlSisalsJ6WCm1om691I2ienUYVSuDXu0pHCwqTqpRdr0/gusMtsov+c341kV/sr6xuTbhSZmbi/yyMdxc9FdrF7voRxQI6LNGbdSut3uNUrveHZXCQa9VavcbvdKg0W8ORoN+1GqPngbo1IDDbr0fNoatUqPa75fCRkUvpdUuNcNarRs2u61h2H2alzTghYxKcr+Aq42NN/4HAAD//wMAUEsDBBQABgAIAAAAIQCWFCCfNgQAAAUPAAANAAAAeGwvc3R5bGVzLnhtbMxX227jNhB9L9B/IJSiT1V0saXEru1FZFtAgGAfmixQoOgDLVE2EYp0KSorb7H/3iElW8p6fYl3sWgCWLzNzBnO8HA4elflDL0QWVDBx5Z37VqI8ESklC/H1oen2L61UKEwTzETnIytDSmsd5OffxoVasPI44oQhUAFL8bWSqn10HGKZEVyXFyLNeEwkwmZYwVduXSKtSQ4LbRQzhzfdUMnx5RbtYZhnpyjJMfyuVzbicjXWNEFZVRtjC4L5cnwfsmFxAsGUCuvjxNUeaH0USW3Rszonp2cJlIUIlPXoNcRWUYTsg934AwcnLSaQPNlmrzAcf1XvlfyQk19R5IXqsNnTUa8zONcFSgRJVdjy98NoXrmPoUYh30L1VGZihT26dd/SqF+/6X+XP12deVeu67lbLW9EoVs6Ir+FbGS/H1QgdPgmYwywVtYYN9EYfjMxUce6ymABVj1qsmo+IReMIMRz4DAOan7U8zoQlI96NQrL1u/AAVvtbEvkwgmJJLLxdiK4zjQ/wfhZjinbFN74XfwGzcK8JsytgtaqDcCBiYjyG9FJI+hg5r202YNEeNwFGs1Zt2J1UuJN55v0Dn10hMChWA01SiW066TUTSbx5G2u2gmKE9JRSCnIKV0VDqAdYzOAXfAVjyIo/nNj7EV9eZBPP0xtvwwnN/N3mrLbCXkyULIFKh6e7z1kamHJiNGMgUhkHS50l8l1jpOQimgs8kopXgpOGY6SFuJpgFqE8LYo6bzP7Od7h7orrLO2YeLQR83zSC6CbFtmrW+ugP6Dwl531cITocUiiQKiA8xkTzrNDSs5VQZeNn1qfaw45ynifHt3qEqO+mm37oJze7e7KQRXq/ZRtOeZr2mB/vZ9u4YXfKc1AsmI+C9uotWQtJPIKjpMYF5Is250x6f4U7vOKD/D4Qv06i5svay77hD78t8QWRs6o/9nT6Sqp38hqvqWAybLTsX73FtF+Pt5NwJvF/NuaPoz9Z9AP1ZFjvcAiHdcktwwfnZ88XUOnXinK36W1zxQlMife9UNXwGDNYh61dUvaM7xKFeGlvvddYzqLMaxkKLkjJF+Y6/vhT4g0CVX0rMFbrnLwLK3wdDqlABlDk3t8NWG3BWJYclBcL9123+bPgG+sdtf9ywnvysOeq0vQ/8oEVIwvMs3nQstlcA7FpatVebuSWUfiMYt3b7aMZNWQcCuSxN8aN3/OuV3qvh9l53OpLOVhup1EMBpS18USkpbNw8uhlAOeXbt250a/d7JLAHQTSzg/40ms3igeu708+dN8s3vFjMEwsuCK8/LBgEVjZupyTDJVOP7djY6nQedClhSnAHYHexD/zQvQs81457rmf3Q3xr34a9wI4Dz5+F/QjKqaCDPbjwZeM6nle/kTT4YKhoThjl26g18J+6o2NLd484oV0xkXDa9+vkPwAAAP//AwBQSwMEFAAGAAgAAAAhAE/yXy+mAQAALgQAABQAAAB4bC9zaGFyZWRTdHJpbmdzLnhtbHxTXU/bQBB8r9T/sDqpUvvQODhNCMg2Sg2VQAXRkIrnjb2NT7kP17cG0l/fM+Wh8h08eudmd3Y8m509aQUP1DlpTS6OJlMBZCpbS7PLxc/Nt89LAY7R1KisoVwcyImz4v27zDkGzzUuFw1ze5okrmpIo5vYloxHftlOI/vPbpe4tiOsXUPEWiXpdLpINEojoLK94VzMFgJ6I3/3VL4U5qLInCwyLsresdXUwQ1qyhIusmQAXsBOOpZw4VpprBuj9yj5FeIaDwT3jTQUsDa4VQQ3djJud44cCLhk0lDaOg7EJP/o0bDkw7j7OtJ9pQc7xi8v09lRYMTzKuSl6K314m2tQknpl/nbvLWsIqzZ8Zi10p1kh52EsrEKQ4EngcCVk2jgWj5RDReGOyK4VciR5RbLt0WWjaz2ZMKh85grD+hgTTtUkfeLyKChNZx3vfa5qvZBOLz36Zh1jaZq7CPc2b6NWDEd1+78ofzxKfDmvbJJehL550Ht6hG+Kqz28H1IbDCl37JlVKdBjKV7Pjv4uPzwKUA3Awf+Be8/MPH3XvwFAAD//wMAUEsDBBQABgAIAAAAIQCjkc5YygAAAJoBAAAQAAAAeGwvY2FsY0NoYWluLnhtbGSQSQ7CMAxF90jcIfIeUuZBTbtAcAI4QJSatlKGKokQ3B5T0SLajSW/xN//O82fRrMH+lA7K2AxT4ChVa6obSngdr3M9sBClLaQ2lkU8MIAeTadpEpqdapkbRkp2CCgirE5ch5UhUaGuWvQ0svdeSMjtb7kofEoi1AhRqP5Mkm23JAAZKliXsB5sQFWkwlg+lN5z9df/iOrEVmOCOm0ar8pCvdPDkNAaf9/7IZgOwSd6X7N2G03M8zViTM6X5uX91fN3gAAAP//AwBQSwMEFAAGAAgAAAAhADVlm7liAQAAdwIAABEACAFkb2NQcm9wcy9jb3JlLnhtbCCiBAEooAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHySX2vCMBTF3wf7DiXstSapnZNQK2ziw6Yg2OHYW0iuGmzSkmRTv/3S+mcdG8tbcs793XMvycYHXUafYJ2qzAjRHkERGFFJZTYj9FpM4yGKnOdG8rIyMEJHcGic395komaisrCwVQ3WK3BRIBnHRD1CW+9rhrETW9Dc9YLDBHFdWc19uNoNrrnY8Q3ghJAB1uC55J7jBhjXVyI6I6W4IusPW7YAKTCUoMF4h2mP4m+vB6vdnwWt0nFq5Y91mOkct8uW4iRe3Qenrsb9ft/b99sYIT/Fb/PZsh01VqbZlQCUZ1IwYYH7yuarBVlOVi+kOf27DHekZo0ld34eNr5WIB+P+SysHtw2WlqluYmeuXLc7LjN8G9v6NIOdWoFMgox2Wmoi7LqP02KKcoTktzHlMZJWpABS1KWJu9NlB/1TezTgz4H+p84iCmJaVpQysiQkYcO8QLI29w/v0r+BQAA//8DAFBLAwQUAAYACAAAACEAsZCm7okBAAAKAwAAEAAIAWRvY1Byb3BzL2FwcC54bWwgogQBKKAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACckk1P4zAQhu9I/IfId+oUVmhVOUaID7ESaCta4GycSWPh2pFnGrX763eSiJICJ27z8er1MzNWF9u1z1pI6GIoxHSSiwyCjaULq0I8LW9PfosMyYTS+BigEDtAcaGPj9Q8xQYSOcCMLQIWoiZqZlKirWFtcMLtwJ0qprUhTtNKxqpyFq6j3awhkDzN83MJW4JQQnnS7A3F4Dhr6aemZbQdHz4vdw0Da3XZNN5ZQzylfnA2RYwVZTdbC17JcVMx3QLsJjna6VzJcaoW1ni4YmNdGY+g5EdB3YHpljY3LqFWLc1asBRThu4fr+1UZK8GocMpRGuSM4EYq5MNSR/7Binpl5jesAYgVJIFQ7EPx9px7H7paS/g4FDYGQwg3DhEXDrygH+ruUn0DfF0TNwzDLwDziPwp9gkniL7E9rIV/3C2o/Pr356596FN3xqlvHaELzv8bCoFrVJUPLq93veF9QdrzD5zuSqNmEF5bvma6O7+vPwtfX0fJKf5XzQUU3Jj0+s/wMAAP//AwBQSwECLQAUAAYACAAAACEAnixsb2sBAAAQBQAAEwAAAAAAAAAAAAAAAAAAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQItABQABgAIAAAAIQC1VTAj9AAAAEwCAAALAAAAAAAAAAAAAAAAAKQDAABfcmVscy8ucmVsc1BLAQItABQABgAIAAAAIQCMbAzFYAMAAHUIAAAPAAAAAAAAAAAAAAAAAMkGAAB4bC93b3JrYm9vay54bWxQSwECLQAUAAYACAAAACEAkgeU7AQBAAA/AwAAGgAAAAAAAAAAAAAAAABWCgAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHNQSwECLQAUAAYACAAAACEA7RdKzywFAACVFAAAGAAAAAAAAAAAAAAAAACaDAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAi0AFAAGAAgAAAAhALFFDexcBwAAAiEAABMAAAAAAAAAAAAAAAAA/BEAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECLQAUAAYACAAAACEAlhQgnzYEAAAFDwAADQAAAAAAAAAAAAAAAACJGQAAeGwvc3R5bGVzLnhtbFBLAQItABQABgAIAAAAIQBP8l8vpgEAAC4EAAAUAAAAAAAAAAAAAAAAAOodAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQItABQABgAIAAAAIQCjkc5YygAAAJoBAAAQAAAAAAAAAAAAAAAAAMIfAAB4bC9jYWxjQ2hhaW4ueG1sUEsBAi0AFAAGAAgAAAAhADVlm7liAQAAdwIAABEAAAAAAAAAAAAAAAAAuiAAAGRvY1Byb3BzL2NvcmUueG1sUEsBAi0AFAAGAAgAAAAhALGQpu6JAQAACgMAABAAAAAAAAAAAAAAAAAAUyMAAGRvY1Byb3BzL2FwcC54bWxQSwUGAAAAAAsACwC+AgAAEiYAAAAA";
+    DataSourceBytes = Convert.FromBase64String(filePath);
+#endif
+        @*End:WebAssembly*@
+    }
+
+    @*Hidden:Lines*@
+    @*WebAssembly:Block*@
+#if (WASM)
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _spreadsheetInstance.CustomFonts = CustomFonts;
+        }
+    }
+
+    public List<string> CustomFonts = new List<string>
+    {
+        "fonts/Arial.TTF",
+        "fonts/Calibri.TTF",
+        "fonts/Courier New.TTF",
+        "fonts/Georgia.TTF",
+        "fonts/Algerian.TTF",
+        "fonts/Cambria.TTF",
+        "fonts/Cambria Math.TTF",
+        "fonts/Candara.TTF",
+        "fonts/Impact.TTF",
+        "fonts/Segoe Print.TTF",
+        "fonts/Segoe UI.TTF",
+        "fonts/Segoe Script.TTF",
+        "fonts/Symbol.TTF",
+        "fonts/Times New Roman.TTF",
+        "fonts/Verdana.TTF",
+        "fonts/Wingdings.TTF"
+    };
+#endif
+    @*End:WebAssembly*@
+    @*End:Hidden*@
+}
+
